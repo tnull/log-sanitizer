@@ -17,5 +17,12 @@
 mod sanitizer;
 mod wrapper;
 
+#[cfg(feature = "regex")]
+#[cfg_attr(docsrs, doc(cfg(feature = "regex")))]
+mod regex_sanitizer;
+
 pub use sanitizer::{NoopSanitizer, Sanitizer};
 pub use wrapper::SanitizingLogger;
+
+#[cfg(feature = "regex")]
+pub use regex_sanitizer::RegexSanitizer;

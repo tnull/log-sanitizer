@@ -32,6 +32,10 @@ thiserror = { version = "2", optional = true }
 [dev-dependencies]
 log = "0.4"
 
+[[test]]
+name = "regex_critical"
+required-features = ["regex"]
+
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
