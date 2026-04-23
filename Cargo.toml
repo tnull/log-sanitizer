@@ -31,10 +31,15 @@ thiserror = { version = "2", optional = true }
 
 [dev-dependencies]
 log = "0.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
 
 [[test]]
 name = "regex_critical"
 required-features = ["regex"]
+
+[[test]]
+name = "async_overflow"
+required-features = ["async"]
 
 [package.metadata.docs.rs]
 all-features = true

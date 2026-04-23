@@ -17,12 +17,19 @@
 mod sanitizer;
 mod wrapper;
 
+#[cfg(feature = "async")]
+#[cfg_attr(docsrs, doc(cfg(feature = "async")))]
+mod async_wrapper;
+
 #[cfg(feature = "regex")]
 #[cfg_attr(docsrs, doc(cfg(feature = "regex")))]
 mod regex_sanitizer;
 
 pub use sanitizer::{NoopSanitizer, Sanitizer};
 pub use wrapper::SanitizingLogger;
+
+#[cfg(feature = "async")]
+pub use async_wrapper::{AsyncSanitizingLogger, OverflowPolicy};
 
 #[cfg(feature = "regex")]
 pub use regex_sanitizer::RegexSanitizer;
