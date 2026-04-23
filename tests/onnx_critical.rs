@@ -13,14 +13,25 @@
 //! The final `no_false_positive_on_benign_lightning_log` test feeds an innocuous
 //! Lightning log line and asserts the sanitizer does not invent PII where none exists.
 
-use log_sanitizer::{OnnxSanitizer, Sanitizer};
+use log_sanitizer::{ModelVariant, OnnxSanitizer, Sanitizer};
 
 fn load() -> Option<OnnxSanitizer> {
     let Ok(dir) = std::env::var("LOG_SANITIZER_MODEL_DIR") else {
         eprintln!("skipping: LOG_SANITIZER_MODEL_DIR not set");
         return None;
     };
-    match OnnxSanitizer::from_dir(&dir) {
+    let variant = match std::env::var("LOG_SANITIZER_MODEL_VARIANT").as_deref() {
+        Ok("fp32") | Err(_) => ModelVariant::Fp32,
+        Ok("fp16") => ModelVariant::Fp16,
+        Ok("int8") | Ok("quantized") => ModelVariant::Int8,
+        Ok("int4") | Ok("q4") => ModelVariant::Int4,
+        Ok("int4fp16") | Ok("q4f16") => ModelVariant::Int4Fp16,
+        Ok(other) => {
+            eprintln!("skipping: unknown LOG_SANITIZER_MODEL_VARIANT {other:?}");
+            return None;
+        }
+    };
+    match OnnxSanitizer::from_dir_with_variant(&dir, variant) {
         Ok(s) => Some(s),
         Err(e) => {
             eprintln!("skipping: failed to load model from {dir:?}: {e}");
