@@ -23,9 +23,9 @@ regex = { version = "1.11", optional = true }
 
 tokio = { version = "1", default-features = false, features = ["sync", "rt", "macros"], optional = true }
 
-ort = { version = "2.0.0-rc.10", optional = true, default-features = false, features = ["std", "download-binaries"] }
+ort = { version = "2.0.0-rc.10", optional = true, default-features = false, features = ["std", "download-binaries", "tls-rustls"] }
 tokenizers = { version = "0.20", optional = true, default-features = false, features = ["onig"] }
-ndarray = { version = "0.16", optional = true }
+ndarray = { version = "0.17", optional = true }
 serde_json = { version = "1", optional = true }
 thiserror = { version = "2", optional = true }
 
@@ -40,6 +40,10 @@ required-features = ["regex"]
 [[test]]
 name = "async_overflow"
 required-features = ["async"]
+
+[[test]]
+name = "onnx_critical"
+required-features = ["onnx"]
 
 [package.metadata.docs.rs]
 all-features = true

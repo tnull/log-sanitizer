@@ -25,6 +25,10 @@ mod async_wrapper;
 #[cfg_attr(docsrs, doc(cfg(feature = "regex")))]
 mod regex_sanitizer;
 
+#[cfg(feature = "onnx")]
+#[cfg_attr(docsrs, doc(cfg(feature = "onnx")))]
+mod onnx;
+
 pub use sanitizer::{NoopSanitizer, Sanitizer};
 pub use wrapper::SanitizingLogger;
 
@@ -33,3 +37,6 @@ pub use async_wrapper::{AsyncSanitizingLogger, OverflowPolicy};
 
 #[cfg(feature = "regex")]
 pub use regex_sanitizer::RegexSanitizer;
+
+#[cfg(feature = "onnx")]
+pub use onnx::{ModelVariant, OnnxLoadError, OnnxSanitizer};
