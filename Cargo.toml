@@ -1,0 +1,37 @@
+[package]
+name = "log-sanitizer"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+description = "Wrap any `log::Log` implementation with a pluggable sanitizer that redacts PII or secrets before log records are written."
+repository = "https://github.com/tnull/log-sanitizer"
+readme = "README.md"
+keywords = ["log", "logging", "sanitize", "redact", "pii"]
+categories = ["development-tools::debugging"]
+
+[features]
+default = []
+regex = ["dep:regex"]
+async = ["dep:tokio"]
+onnx = ["async", "dep:ort", "dep:tokenizers", "dep:ndarray", "dep:serde_json", "dep:thiserror"]
+
+[dependencies]
+log = { version = "0.4", features = ["kv"] }
+
+regex = { version = "1.11", optional = true }
+
+tokio = { version = "1", default-features = false, features = ["sync", "rt", "macros"], optional = true }
+
+ort = { version = "2.0.0-rc.10", optional = true, default-features = false, features = ["std", "download-binaries"] }
+tokenizers = { version = "0.20", optional = true, default-features = false, features = ["onig"] }
+ndarray = { version = "0.16", optional = true }
+serde_json = { version = "1", optional = true }
+thiserror = { version = "2", optional = true }
+
+[dev-dependencies]
+log = "0.4"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
